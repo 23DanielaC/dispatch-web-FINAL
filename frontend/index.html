@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Dispatch · Gestión Logística</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<!-- HAMBURGER MOBILE -->
+<button class="hbg" id="hbg" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+</button>
+<div class="sb-overlay" id="sbOverlay" onclick="closeSidebar()"></div>
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div id="sl" class="sc on">
+  <div class="arc"></div>
+  <div class="lhero">
+    <svg class="llogo" viewBox="0 0 68 68">
+      <circle cx="34" cy="34" r="34" fill="rgba(255,255,255,.18)"/>
+      <rect x="8" y="22" width="32" height="22" rx="3" fill="white"/>
+      <path d="M40 28L52 34V44H40Z" fill="rgba(255,255,255,.85)"/>
+      <circle cx="17" cy="46" r="4" fill="rgba(158,79,99,.65)"/>
+      <circle cx="45" cy="46" r="4" fill="rgba(158,79,99,.65)"/>
+      <rect x="13" y="28" width="18" height="2" rx="1" fill="rgba(158,79,99,.35)"/>
+      <rect x="13" y="33" width="12" height="2" rx="1" fill="rgba(158,79,99,.35)"/>
+    </svg>
+    <h1>dispatch</h1>
+    <p class="tl">gestión logística</p>
+  </div>
+  <div class="lcard">
+    <h2 class="pf">Bienvenido</h2>
+    <p class="sub">Inicia sesión para continuar</p>
+    <div class="iw">
+      <div class="fl">CORREO ELECTRÓNICO</div>
+      <input type="email" id="lE" placeholder="tu@correo.com" autocomplete="email"/>
+    </div>
+    <div class="iw">
+      <div class="fl">CONTRASEÑA</div>
+      <input type="password" id="lP" placeholder="••••••••" autocomplete="current-password"/>
+    </div>
+    <button class="bp" id="btnL" onclick="doLogin()">
+      <span id="btnT">Ingresar</span>
+      <div class="spe" id="lSp" style="display:none"></div>
+    </button>
+    <div class="lerr" id="lEr"></div>
+    <div class="demo-hint">
+      <p>
+        <strong>Admin:</strong> admin@dispatch.com / admin123<br>
+        <strong>Bodeguero:</strong> bodega@dispatch.com / bodega123<br>
+        <strong>Conductor:</strong> conductor@dispatch.com / conductor123
+      </p>
+    </div>
+  </div>
+  <p class="lft">© 2025 Dispatch · Logística inteligente</p>
+</div>
+
+<!-- ═══════════ APP ═══════════ -->
+<div id="sa" class="sc">
+  <nav class="sb" id="sidebar">
+    <div class="sbb">
+      <svg viewBox="0 0 34 34">
+        <circle cx="17" cy="17" r="17" fill="rgba(255,255,255,.18)"/>
+        <rect x="4" y="11" width="16" height="11" rx="2" fill="white"/>
+        <path d="M20 14L26 17V22H20Z" fill="rgba(255,255,255,.85)"/>
+        <circle cx="8" cy="23" r="2" fill="rgba(158,79,99,.6)"/>
+        <circle cx="22" cy="23" r="2" fill="rgba(158,79,99,.6)"/>
+      </svg>
+      <div class="sbbt"><h2>dispatch</h2><p>GESTIÓN LOGÍSTICA</p></div>
+    </div>
+
+    <div class="nl">PRINCIPAL</div>
+    <div class="ni on" id="nip" onclick="gT('panel')">
+      <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+      <span>Panel</span>
+    </div>
+
+    <div class="nl rol-admin rol-bodeguero" id="nl-modulos">MÓDULOS</div>
+    <div class="ni rol-admin" id="niu" onclick="gT('usuarios')">
+      <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      <span>Usuarios</span>
+    </div>
+    <div class="ni rol-admin rol-bodeguero" id="nic" onclick="gT('categorias')">
+      <svg viewBox="0 0 24 24"><path d="M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5S15.01 22 17.5 22s4.5-2.01 4.5-4.5S19.99 13 17.5 13zm0 7a2.5 2.5 0 010-5 2.5 2.5 0 010 5zM3 21.5h8v-8H3v8zm2-6h4v4H5v-4z"/></svg>
+      <span>Categorías</span>
+    </div>
+    <div class="ni rol-admin rol-bodeguero" id="nisc" onclick="gT('subcategorias')">
+      <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+      <span>Subcategorías</span>
+    </div>
+    <div class="ni rol-admin rol-bodeguero" id="nim" onclick="gT('mercancias')">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4v2l8 5 8-5V4zM4 13v7h16v-7l-8 5-8-5z"/></svg>
+      <span>Mercancía</span>
+    </div>
+
+    <div class="nl">LOGÍSTICA</div>
+    <div class="ni rol-admin rol-bodeguero rol-conductor" id="nie" onclick="gT('entregas')">
+      <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      <span>Entregas</span>
+    </div>
+    <div class="ni rol-admin rol-bodeguero rol-conductor" id="nid" onclick="gT('despachos')">
+      <svg viewBox="0 0 24 24"><path d="M18 18.5c.83 0 1.49-.67 1.49-1.5S18.83 15.5 18 15.5c-.84 0-1.5.67-1.5 1.5s.66 1.5 1.5 1.5zm1.5-9l-1.53-2H15V9h4.5zM6 18.5c.83 0 1.49-.67 1.49-1.5S6.83 15.5 6 15.5c-.84 0-1.5.67-1.5 1.5s.66 1.5 1.5 1.5zM20 8l3 4v5h-2c0 1.66-1.34 3-3 3s-3-1.34-3-3H9c0 1.66-1.34 3-3 3s-3-1.34-3-3H1V6c0-1.11.89-2 2-2h14v4h3z"/></svg>
+      <span>Despachos</span>
+      <span class="nb" id="nbDesp" style="display:none">0</span>
+    </div>
+    <div class="ni rol-admin rol-bodeguero rol-conductor" id="nidv" onclick="gT('devoluciones')">
+      <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+      <span>Devoluciones</span>
+    </div>
+
+    <div class="nl">CUENTA</div>
+    <div class="ni" id="nipf" onclick="gT('perfil')">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      <span>Mi Perfil</span>
+    </div>
+
+    <div class="sbu">
+      <div class="sbun" id="sbn">—</div>
+      <div class="sbur" id="sbe">—</div>
+      <span class="sbrol" id="sbrol">—</span>
+      <button class="blog" onclick="doLogout()">
+        <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:rgba(255,255,255,.9)"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+        <span>Cerrar sesión</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="mn" id="mainContent">
+
+    <!-- PANEL -->
+    <section id="pg-panel" class="pg">
+      <div class="ph">
+        <h1 id="pgG">Hola 👋</h1>
+        <p id="pgR"></p>
+        <span class="ph-badge" id="pgBadge">—</span>
+      </div>
+      <div class="ct afu">
+        <div class="stats-row" id="statsRow"></div>
+        <p class="pf" style="font-size:18px;margin-bottom:4px">Panel de control</p>
+        <p style="font-size:12.5px;color:var(--th);margin-bottom:18px">Selecciona una sección para continuar</p>
+        <div class="dg" id="panelCards"></div>
+      </div>
+    </section>
+
+    <!-- USUARIOS -->
+    <section id="pg-usuarios" class="pg" style="display:none">
+      <div class="ph"><h1>Usuarios</h1><p>Gestión del equipo de trabajo</p></div>
+      <div class="ct afu">
+        <div class="tb">
+          <h2 class="pf">Equipo</h2>
+          <div class="tb-right">
+            <div class="srch">
+              <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" id="srchU" placeholder="Buscar…" oninput="rU()"/>
+            </div>
+            <button class="ba" onclick="oM('u',null)">
+              <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Nuevo
+            </button>
+          </div>
+        </div>
+        <div id="lu" class="il"></div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section id="pg-categorias" class="pg" style="display:none">
+      <div class="ph"><h1>Categorías</h1><p>Gestión del catálogo principal</p></div>
+      <div class="ct afu">
+        <div class="tb">
+          <h2 class="pf">Categorías</h2>
+          <button class="ba" onclick="oM('c',null)">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Nueva
+          </button>
+        </div>
+        <div id="lc" class="il"></div>
+      </div>
+    </section>
+
+    <!-- SUBCATEGORÍAS -->
+    <section id="pg-subcategorias" class="pg" style="display:none">
+      <div class="ph"><h1>Subcategorías</h1><p>Sub-catálogo de productos</p></div>
+      <div class="ct afu">
+        <div class="tb">
+          <h2 class="pf">Subcategorías</h2>
+          <button class="ba" onclick="oM('sc',null)">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Nueva
+          </button>
+        </div>
+        <div id="lsc" class="il"></div>
+      </div>
+    </section>
+
+    <!-- MERCANCÍAS -->
+    <section id="pg-mercancias" class="pg" style="display:none">
+      <div class="ph"><h1>Mercancía</h1><p>Control de inventario</p></div>
+      <div class="ct afu">
+        <div class="tb">
+          <h2 class="pf">Mercancía</h2>
+          <div class="tb-right">
+            <div class="srch">
+              <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" id="srchM" placeholder="Buscar…" oninput="rM()"/>
+            </div>
+            <button class="ba" onclick="oM('m',null)">
+              <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Nueva
+            </button>
+          </div>
+        </div>
+        <div id="lm" class="il"></div>
+      </div>
+    </section>
+
+    <!-- ENTREGAS -->
+    <section id="pg-entregas" class="pg" style="display:none">
+      <div class="ph"><h1>Entregas</h1><p>Control de despachos y envíos</p></div>
+      <div class="ct afu">
+        <div class="tb">
+          <h2 class="pf">Registro de entregas</h2>
+          <div class="tb-right">
+            <select class="flt-sel" id="fltE" onchange="rE()">
+              <option value="">Todos</option>
+              <option value="Sí">Recibido</option>
+              <option value="No">Pendiente</option>
+            </select>
+            <button class="ba" onclick="oM('e',null)">
+              <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Nueva
+            </button>
+          </div>
+        </div>
+        <div id="le" class="il"></div>
+      </div>
+    </section>
+
+    <!-- DESPACHOS -->
+    <section id="pg-despachos" class="pg" style="display:none">
+      <div class="ph">
+        <h1>Despachos</h1>
+        <p>Registro y seguimiento de salidas de mercancía</p>
+      </div>
+      <div class="ct afu">
+        <div class="tb">
+          <h2 class="pf">Despachos</h2>
+          <div class="tb-right">
+            <div class="srch">
+              <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" id="srchD" placeholder="Placa, mercancía…" oninput="rD()"/>
+            </div>
+            <button class="ba" id="btnNuevoDesp" onclick="oM('d',null)">
+              <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Nuevo
+            </button>
+          </div>
+        </div>
+        <div class="desp-tabs" id="despTabs">
+          <button class="desp-tab all on" onclick="filtrarDesp('')">Todos <span class="cnt" id="cntAll">0</span></button>
+          <button class="desp-tab pendiente" onclick="filtrarDesp('Pendiente')">Pendiente <span class="cnt" id="cntPend">0</span></button>
+          <button class="desp-tab en-ruta" onclick="filtrarDesp('En ruta')">En ruta <span class="cnt" id="cntRuta">0</span></button>
+          <button class="desp-tab entregado" onclick="filtrarDesp('Entregado')">Entregado <span class="cnt" id="cntEntr">0</span></button>
+          <button class="desp-tab cancelado" onclick="filtrarDesp('Cancelado')">Cancelado <span class="cnt" id="cntCan">0</span></button>
+        </div>
+        <div id="ld" class="il"></div>
+      </div>
+    </section>
+
+    <!-- DEVOLUCIONES -->
+    <section id="pg-devoluciones" class="pg" style="display:none">
+      <div class="ph"><h1>Devoluciones</h1><p>Registro de retornos de mercancía</p></div>
+      <div class="ct afu">
+        <div class="tb">
+          <h2 class="pf">Registro de devoluciones</h2>
+          <button class="ba" onclick="oM('dv',null)">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Nueva
+          </button>
+        </div>
+        <div id="ldv" class="il"></div>
+      </div>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="pg-perfil" class="pg" style="display:none">
+      <div class="ph"><h1>Mi Perfil</h1><p>Datos personales y laborales</p></div>
+      <div class="ct afu">
+        <div class="pfw">
+          <div class="pfc">
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:6px">
+              <div class="uav" id="pfAv" style="width:56px;height:56px;font-size:22px">A</div>
+              <div>
+                <div class="pf" style="font-size:19px" id="pfNom">—</div>
+                <div style="font-size:12.5px;color:var(--th)" id="pfEm">—</div>
+                <span class="sbrol" style="margin-top:6px;display:inline-block" id="pfRol">—</span>
+              </div>
+            </div>
+            <div class="pfr">
+              <div class="pff"><label>DIRECCIÓN</label><p id="pfd" class="ef">Sin datos</p></div>
+              <div class="pff"><label>TELÉFONO</label><p id="pft" class="ef">Sin datos</p></div>
+              <div class="pff"><label>EPS</label><p id="pfe" class="ef">Sin datos</p></div>
+              <div class="pff"><label>FONDO DE PENSIONES</label><p id="pff2" class="ef">Sin datos</p></div>
+              <div class="pff"><label>REF. LABORALES</label><p id="pfl" class="ef">Sin datos</p></div>
+              <div class="pff"><label>REF. PERSONALES</label><p id="pfp" class="ef">Sin datos</p></div>
+            </div>
+          </div>
+          <button class="bep" onclick="oM('pf',null)">
+            <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:var(--rd)"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+            Editar perfil
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ════════════════ MODALES ════════════════ -->
+
+<!-- USUARIO -->
+<div class="mbk" id="mu">
+  <div class="mo">
+    <button class="mo-close" onclick="cM('mu')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h3 class="pf" id="mtu">Nuevo usuario</h3>
+    <div class="fg2">
+      <div><div class="fl">NOMBRE *</div><input type="text" id="un" placeholder="Nombre"/></div>
+      <div><div class="fl">APELLIDOS</div><input type="text" id="ua" placeholder="Apellidos"/></div>
+    </div>
+    <div class="fl">CORREO ELECTRÓNICO *</div><input type="email" id="ue" placeholder="correo@ejemplo.com"/>
+    <div class="fl">CONTRASEÑA <span id="uph" style="color:var(--th);font-size:11px"></span></div>
+    <input type="password" id="up" placeholder="Contraseña"/>
+    <div class="fl">ROL</div>
+    <select id="ur">
+      <option value="Administrador">Administrador</option>
+      <option value="Bodeguero" selected>Bodeguero</option>
+      <option value="Conductor">Conductor</option>
+    </select>
+    <div class="merr" id="eu"></div>
+    <div class="mac">
+      <button class="bo" onclick="cM('mu')">Cancelar</button>
+      <button class="bp" onclick="sv('u')">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORÍA -->
+<div class="mbk" id="mc">
+  <div class="mo">
+    <button class="mo-close" onclick="cM('mc')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h3 class="pf" id="mtc">Nueva categoría</h3>
+    <div class="fl">NOMBRE *</div><input type="text" id="cn" placeholder="Nombre de la categoría"/>
+    <div class="fl">DESCRIPCIÓN</div><textarea id="cd" placeholder="Descripción opcional…"></textarea>
+    <div class="merr" id="ec"></div>
+    <div class="mac">
+      <button class="bo" onclick="cM('mc')">Cancelar</button>
+      <button class="bp" onclick="sv('c')">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUBCATEGORÍA -->
+<div class="mbk" id="msc">
+  <div class="mo">
+    <button class="mo-close" onclick="cM('msc')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h3 class="pf" id="mtsc">Nueva subcategoría</h3>
+    <div class="fg2">
+      <div><div class="fl">NOMBRE *</div><input type="text" id="scn" placeholder="Nombre"/></div>
+      <div><div class="fl">CANTIDAD</div><input type="number" id="scc" placeholder="0" min="0"/></div>
+    </div>
+    <div class="fl">DESCRIPCIÓN</div><textarea id="scd" placeholder="Descripción opcional…"></textarea>
+    <div class="fl">CATEGORÍA *</div><select id="scat"></select>
+    <div class="merr" id="esc"></div>
+    <div class="mac">
+      <button class="bo" onclick="cM('msc')">Cancelar</button>
+      <button class="bp" onclick="sv('sc')">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MERCANCÍA -->
+<div class="mbk" id="mm">
+  <div class="mo">
+    <button class="mo-close" onclick="cM('mm')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h3 class="pf" id="mtm">Nueva mercancía</h3>
+    <div class="fl">NOMBRE *</div><input type="text" id="mn" placeholder="Nombre del producto"/>
+    <div class="fl">DESCRIPCIÓN</div><textarea id="md" placeholder="Descripción…"></textarea>
+    <div class="fg2">
+      <div><div class="fl">PRECIO *</div><input type="number" id="mpr" placeholder="0" min="0" step="100"/></div>
+      <div><div class="fl">STOCK *</div><input type="number" id="mst" placeholder="0" min="0"/></div>
+    </div>
+    <div class="fl">FECHA DE INGRESO *</div><input type="date" id="mf"/>
+    <div class="fl">SUBCATEGORÍA</div><select id="msc2"></select>
+    <div class="merr" id="em"></div>
+    <div class="mac">
+      <button class="bo" onclick="cM('mm')">Cancelar</button>
+      <button class="bp" onclick="sv('m')">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ENTREGA -->
+<div class="mbk" id="me">
+  <div class="mo">
+    <button class="mo-close" onclick="cM('me')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h3 class="pf" id="mte">Nueva entrega</h3>
+    <div class="fg2">
+      <div><div class="fl">ENTREGADOR</div><input type="text" id="eent" placeholder="Nombre o ID"/></div>
+      <div><div class="fl">QUIEN RECIBE</div><input type="text" id="er" placeholder="Nombre / teléfono"/></div>
+    </div>
+    <div class="fl">MERCANCÍA *</div><input type="text" id="em2" placeholder="Descripción de la mercancía"/>
+    <div class="fg2">
+      <div><div class="fl">FECHA DE ENTREGA *</div><input type="date" id="ef"/></div>
+      <div><div class="fl">¿RECIBIDO?</div>
+        <select id="erec">
+          <option value="No">No</option>
+          <option value="Sí">Sí</option>
+        </select>
+      </div>
+    </div>
+    <div class="fl">OBSERVACIONES</div><textarea id="eob" placeholder="Observaciones opcionales…"></textarea>
+    <div class="merr" id="ee2"></div>
+    <div class="mac">
+      <button class="bo" onclick="cM('me')">Cancelar</button>
+      <button class="bp" onclick="sv('e')">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- DESPACHO -->
+<div class="mbk" id="md">
+  <div class="mo">
+    <button class="mo-close" onclick="cM('md')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h3 class="pf" id="mtd">Nuevo despacho</h3>
+
+    <div class="ms-title">📦 Mercancía</div>
+    <div class="fl">MERCANCÍA DESPACHADA *</div>
+    <input type="text" id="dm" placeholder="Ej: DDR5 16GB x5, Camisetas x20"/>
+    <div class="fl">CANTIDAD / DESCRIPCIÓN ADICIONAL</div>
+    <textarea id="ddesc" placeholder="Detalles del despacho…" style="min-height:54px"></textarea>
+
+    <div class="ms-title">🚛 Transporte</div>
+    <div class="fg2">
+      <div><div class="fl">PLACA DEL VEHÍCULO *</div><input type="text" id="dp" placeholder="Ej: ABC-123" style="text-transform:uppercase"/></div>
+      <div><div class="fl">CONDUCTOR</div><select id="dco"><option value="">— Seleccionar —</option></select></div>
+    </div>
+    <div class="fg2">
+      <div><div class="fl">ENCARGADO / BODEGUERO</div><select id="den"><option value="">— Seleccionar —</option></select></div>
+      <div><div class="fl">FECHA DE DESPACHO *</div><input type="date" id="df"/></div>
+    </div>
+
+    <div class="ms-title">📍 Destino</div>
+    <div class="fg2">
+      <div><div class="fl">CIUDAD DESTINO</div><input type="text" id="dciudad" placeholder="Ej: Medellín"/></div>
+      <div><div class="fl">DIRECCIÓN</div><input type="text" id="ddir" placeholder="Dirección completa"/></div>
+    </div>
+    <div class="fl">CLIENTE / RECEPTOR</div>
+    <input type="text" id="dcliente" placeholder="Nombre del cliente o empresa"/>
+
+    <div class="ms-title">⚙️ Estado</div>
+    <select id="dest">
+      <option value="Pendiente">Pendiente</option>
+      <option value="En ruta">En ruta</option>
+      <option value="Entregado">Entregado</option>
+      <option value="Cancelado">Cancelado</option>
+    </select>
+    <div class="fl" style="margin-top:10px">OBSERVACIONES</div>
+    <textarea id="dobs" placeholder="Observaciones, notas, instrucciones…"></textarea>
+
+    <div class="merr" id="ed"></div>
+    <div class="mac">
+      <button class="bo" onclick="cM('md')">Cancelar</button>
+      <button class="bp" onclick="sv('d')">
+        <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:#fff"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+        Guardar despacho
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- DEVOLUCIÓN -->
+<div class="mbk" id="mdv">
+  <div class="mo">
+    <button class="mo-close" onclick="cM('mdv')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h3 class="pf" id="mtdv">Nueva devolución</h3>
+    <div class="fg2">
+      <div><div class="fl">FECHA DE DEVOLUCIÓN *</div><input type="date" id="dvf"/></div>
+      <div><div class="fl">MERCANCÍA *</div><input type="text" id="dvm" placeholder="Artículo devuelto"/></div>
+    </div>
+    <div class="fl">RAZÓN DE DEVOLUCIÓN *</div>
+    <textarea id="dvr" placeholder="Describe la razón…"></textarea>
+    <div class="merr" id="edv"></div>
+    <div class="mac">
+      <button class="bo" onclick="cM('mdv')">Cancelar</button>
+      <button class="bp" onclick="sv('dv')">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PERFIL EDIT -->
+<div class="mbk" id="mpf">
+  <div class="mo">
+    <button class="mo-close" onclick="cM('mpf')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h3 class="pf">Editar mi perfil</h3>
+    <div class="fg2">
+      <div><div class="fl">NOMBRES *</div><input type="text" id="pfn" placeholder="Nombres"/></div>
+      <div><div class="fl">APELLIDOS *</div><input type="text" id="pfa" placeholder="Apellidos"/></div>
+    </div>
+    <div class="fg2">
+      <div><div class="fl">DIRECCIÓN *</div><input type="text" id="pfdi" placeholder="Dirección"/></div>
+      <div><div class="fl">TELÉFONO *</div><input type="text" id="pfti" placeholder="Teléfono"/></div>
+    </div>
+    <div class="fg2">
+      <div><div class="fl">EPS *</div><input type="text" id="pfei" placeholder="EPS"/></div>
+      <div><div class="fl">FONDO DE PENSIONES *</div><input type="text" id="pffi" placeholder="Fondo"/></div>
+    </div>
+    <div class="fl">REF. LABORALES</div><textarea id="pfli" placeholder="Referencias laborales…"></textarea>
+    <div class="fl">REF. PERSONALES</div><textarea id="pfpi" placeholder="Referencias personales…"></textarea>
+    <div class="merr" id="epf"></div>
+    <div class="mac">
+      <button class="bo" onclick="cM('mpf')">Cancelar</button>
+      <button class="bp" onclick="sv('pf')">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMAR ELIMINAR -->
+<div class="mbk" id="mconf">
+  <div class="mo cms">
+    <h3 class="pf" id="ctit">Eliminar</h3>
+    <p id="cmsg">¿Estás seguro/a?</p>
+    <div class="mac">
+      <button class="bo" onclick="cM('mconf')">Cancelar</button>
+      <button class="bp" id="cok" style="background:linear-gradient(135deg,#a93226,var(--er))">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- VER DESPACHO DETALLE -->
+<div class="mbk" id="mview">
+  <div class="mo" id="mviewContent" style="max-width:520px"></div>
+</div>
+
+<!-- Toast -->
+<div class="tst" id="tst"></div>
+
+<!-- ════ SCRIPTS ════
+     Orden importante: storage → auth → renders → app
+-->
+<script src="../js/storage.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/renders.js"></script>
+<script src="../js/app.js"></script>
+
+<script>
+  // Registrar eventos de teclado para login
+  document.getElementById('lP').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+  document.getElementById('lE').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+
+  // Inicializar datos y sesión
+  seed();
+  if(Sess.ok) showApp();
+</script>
+</body>
+</html>
